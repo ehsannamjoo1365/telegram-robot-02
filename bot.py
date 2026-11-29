@@ -18,11 +18,8 @@ STATE_FILE = Path(os.environ.get("BOT_STATE_FILE", "data/state.json"))
 logging.basicConfig(level=os.environ.get("LOG_LEVEL", "INFO"), format="%(asctime)s %(levelname)s %(message)s")
 log = logging.getLogger("telegram-bot")
 
-if not TOKEN:
-    raise RuntimeError("Missing BOT_TOKEN environment variable.")
-if not OWNER_ID_RAW.isdigit():
-    raise RuntimeError("OWNER_ID must be your numeric Telegram user ID.")
-OWNER_ID = int(OWNER_ID_RAW)
+# Keep imports side-effect free so unit tests can import helpers without live secrets.
+OWNER_ID = int(OWNER_ID_RAW) if OWNER_ID_RAW.isdigit() else 0
 
 
 def api(method, payload=None):
