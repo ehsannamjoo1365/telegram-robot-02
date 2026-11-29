@@ -30,7 +30,7 @@ def api(method, payload=None):
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:500]
-        raise RuntimeError(f"Telegram API HTTP {exc.code}: {detail}") from exc
+        raise RuntimeError(f"Telegram API HTTP {exc.code}: {detail}") from None
     if not result.get("ok"):
         raise RuntimeError("Telegram API error: " + str(result.get("description", "unknown error")))
     return result.get("result")
